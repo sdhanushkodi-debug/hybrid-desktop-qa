@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment & local credentials
+.env
+.env.*
+!.env.example
+config/*.local.json
+cred_*.xml
+**/HybridDesktopQA/*.xml
+*.pem
+*.pfx
+*.key
+
+# Runtime outputs, state & evidence
+reports/
+**/reports/
+logs/
+**/logs/
+evidence/
+**/evidence/
+artifacts/
+run-state.json
+fail_*.png
+*.log
+*_action_log.txt
+target_file_to_open.txt
+run_native_task.ps1
+
+# OS / Editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp

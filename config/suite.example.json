@@ -1,0 +1,75 @@
+{
+  "suiteName": "Hybrid Desktop QA — Demo Regression",
+  "version": "1.0.0",
+  "retryPolicy": {
+    "phaseRetries": 0,
+    "maxFunctionAttempts": 3
+  },
+  "selectors": {
+    "auth": {
+      "emailInput": "#email-input",
+      "passwordInput": "#password-input",
+      "submitButton": "#login-submit",
+      "loginAlert": "[role=\"alert\"], .login-alert"
+    },
+    "shell": {
+      "sidebar": "#app-sidebar",
+      "navLinks": "#app-sidebar nav a",
+      "userName": "#active-user-email",
+      "signOutButton": "#sign-out-btn",
+      "fullpageLoader": ".loading-overlay--fullpage",
+      "modalClosers": [".modal-dialog button.modal-close", ".modal-dialog button.modal-cancel"],
+      "toastItems": ".toast-stack .toast-item",
+      "toastCloseButtons": ".toast-stack .toast-item button.toast-close"
+    },
+    "demo": {
+      "recycleWindowBtn": "#recycle-window-btn",
+      "recycleBadge": "#recycle-badge",
+      "syncItemBtn": "#sync-item-btn",
+      "dispatchAuditBtn": "#dispatch-audit-btn",
+      "opStatus": "#op-status"
+    }
+  },
+  "requiredOrder": [
+    {
+      "order": 1,
+      "id": "DEMO-PHASE-01",
+      "feature": "authAndRecovery",
+      "name": "Phase 1 - CDP Auth, Page Recycle & Transient Recovery",
+      "modulePath": "suites/demo/demo.spec.js",
+      "registerFn": "registerDemoPhase1",
+      "runFn": "runDemoPhase1",
+      "hardDependencies": [],
+      "softDependencies": []
+    },
+    {
+      "order": 2,
+      "id": "DEMO-PHASE-02",
+      "feature": "mutationAndDependency",
+      "name": "Phase 2 - Non-Retryable Mutation & Blocked Cascade",
+      "modulePath": "suites/demo/demo.spec.js",
+      "registerFn": "registerDemoPhase2",
+      "runFn": "runDemoPhase2",
+      "hardDependencies": ["DEMO-PHASE-01"],
+      "softDependencies": []
+    },
+    {
+      "order": 3,
+      "id": "DEMO-PHASE-03",
+      "feature": "authLockoutGuard",
+      "name": "Phase 3 - Auth Rejection Zero-Retry & Lockout Guard",
+      "modulePath": "suites/demo/demo.spec.js",
+      "registerFn": "registerDemoPhase3",
+      "runFn": "runDemoPhase3",
+      "hardDependencies": ["DEMO-PHASE-01"],
+      "softDependencies": ["DEMO-PHASE-02"]
+    }
+  ],
+  "features": {
+    "authAndRecovery": { "enabled": true, "optional": false, "status": "active" },
+    "mutationAndDependency": { "enabled": true, "optional": false, "status": "active" },
+    "authLockoutGuard": { "enabled": true, "optional": false, "status": "active" }
+  },
+  "disabledScenarios": [],
+  "selectorOverrides": {}
+}
